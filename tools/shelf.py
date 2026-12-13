@@ -17,7 +17,7 @@ START, END = "<!-- shelf:start -->", "<!-- shelf:end -->"
 
 WIDTH = 800
 PAD = 32          # left and right margin inside the frame
-TOP = 56          # room for the score line
+TOP = 32          # sky above the first shelf
 ROW_H = 300       # one shelf: books plus board
 BOARD_H = 16
 GAP = 4           # space between books
@@ -39,9 +39,6 @@ CLOTH = {
     "yellow": ("#c9a614", "#ffe14d", "#6b5605", "#2a1d12"),
     "forest": ("#284c39", "#5a8c71", "#12281e", "#dcf7e8"),
 }
-
-# The score's letters, top row to bottom: the synthwave sun's yellow to hot pink
-SUNSET = ["#ffec82", "#ffba4a", "#ff9c46", "#ff606e", "#ff3d9a"]
 
 # 3x5 pixel font: five rows of three bits each
 FONT = {
@@ -149,16 +146,15 @@ def rect(x, y, w, h, fill, extra=""):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"{extra}/>'
 
 
-def text_path(lines: list[str], size: int = FS, only_row: int | None = None) -> str:
-    """Path data for lines of pixel text, each line starting at x = 0, stacked down.
-    only_row keeps just one of the font's five pixel rows (for the sunset score)."""
+def text_path(lines: list[str], size: int = FS) -> str:
+    """Path data for lines of pixel text, each line starting at x = 0, stacked down."""
     d = []
     for row, line in enumerate(lines):
         y0 = row * (5 * size + 4)
         for i, ch in enumerate(line.upper()):
             bits = FONT.get(ch, FONT[" "])
             for b, on in enumerate(bits):
-                if on == "1" and (only_row is None or b // 3 == only_row):
+                if on == "1":
                     x = i * 4 * size + (b % 3) * size
                     y = y0 + (b // 3) * size
                     d.append(f"M{x} {y}h{size}v{size}h-{size}z")
@@ -339,11 +335,6 @@ def draw(books: list[dict]) -> str:
             out.append(f'<g transform="translate({WIDTH - PAD - CATS_W - 8} {floor - 60})">{CATS}</g>')
 
     count = len(on_shelf)
-    score = f"BOOKS READ {count:02d}"
-    p = text_path([score], size=4)
-    out.append(f'<path transform="translate({PAD + 4} 20)" d="{p}" fill="#3d1240"/>')   # dark shadow
-    for r, color in enumerate(SUNSET):                                                 # sunset letters
-        out.append(f'<path transform="translate({PAD} 16)" d="{text_path([score], 4, r)}" fill="{color}"/>')
     out.append(frame(height))
 
     label = f"{count} book{'s' if count != 1 else ''} read"
