@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="324" viewBox="0 0 800 324" role="img" aria-label="My bookshelf: 1 book read">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3b2f27"/><stop offset="1" stop-color="#2a211b"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9a6535"/><stop offset="1" stop-color="#6e4422"/>
+  </linearGradient>
+  <linearGradient id="spineShade" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.18"/>
+    <stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="0.8" stop-color="#000" stop-opacity="0.12"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.35"/>
+  </linearGradient>
+</defs>
+<rect width="800" height="324" rx="12" fill="url(#wall)"/>
+<g><title>AI Snake Oil, by Arvind Narayanan and Sayash Kapoor</title>
+<rect x="38" y="71" width="58" height="221" rx="3" fill="#a0522d"/>
+<rect x="38" y="71" width="58" height="221" rx="3" fill="url(#spineShade)"/>
+<rect x="41" y="87" width="52" height="2" fill="#d4af37" opacity="0.85"/>
+<rect x="41" y="93" width="52" height="2" fill="#d4af37" opacity="0.85"/>
+<rect x="41" y="270" width="52" height="2" fill="#d4af37" opacity="0.85"/>
+<rect x="41" y="276" width="52" height="2" fill="#d4af37" opacity="0.85"/>
+<text x="67.0" y="181.5" transform="rotate(90 67.0 181.5)" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Times New Roman', serif" font-size="18.0" letter-spacing="0.5" fill="#f7ecd6">AI Snake Oil</text>
+</g>
+<path d="M102 292 L102 172 Q102 164 110 164 L114 164 L114 284 L136 284 L136 292 Z" fill="#7d858c"/><rect x="102" y="164" width="3" height="128" fill="#a9b1b8"/>
+<ellipse cx="711" cy="228" rx="9" ry="26" transform="rotate(-38 711 228)" fill="#3f7d4e"/><ellipse cx="743" cy="228" rx="9" ry="26" transform="rotate(38 743 228)" fill="#3f7d4e"/><ellipse cx="720" cy="214" rx="9" ry="26" transform="rotate(-14 720 214)" fill="#4f9a5f"/><ellipse cx="735" cy="212" rx="9" ry="26" transform="rotate(16 735 212)" fill="#4f9a5f"/><ellipse cx="727" cy="206" rx="9" ry="26" transform="rotate(0 727 206)" fill="#5cae6c"/><path d="M706 246 L748 246 L742 292 L712 292 Z" fill="#b5653a"/><rect x="703" y="240" width="48" height="9" rx="2" fill="#c97a4c"/>
+<rect x="20" y="292" width="760" height="18" rx="2" fill="url(#wood)"/><rect x="20" y="292" width="760" height="3" fill="#c48a52"/><rect x="28" y="310" width="744" height="10" fill="#000" opacity="0.25"/>
+</svg>

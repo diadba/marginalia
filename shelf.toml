@@ -1,0 +1,10 @@
+# My bookshelf. Add a [[book]] block for each book, then run:
+#   python tools/shelf.py
+# It redraws shelf.svg and the Shelf table in README.md.
+# status: "finished" books stand on the shelf; every book is listed in the table.
+
+[[book]]
+title = "AI Snake Oil"
+author = "Arvind Narayanan and Sayash Kapoor"
+file = "books/ai-snake-oil.md"
+status = "finished"
