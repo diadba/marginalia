@@ -346,11 +346,11 @@ def draw(books: list[dict]) -> str:
     )
 
 
-def table(books: list[dict], version: str) -> str:
-    # ?v= changes whenever the picture does, so browsers fetch the new shelf
-    # instead of showing the one they saved (GitHub lets them keep it for 5 minutes).
+def table(books: list[dict]) -> str:
+    # GitHub's file server keeps a copy of shelf.svg for up to 5 minutes, so a new shelf
+    # can take that long to show in the README after a push.
     lines = [
-        f'<p align="center"><img src="shelf.svg?v={version}" alt="My bookshelf" width="100%"></p>',
+        '<p align="center"><img src="shelf.svg" alt="My bookshelf" width="100%"></p>',
         "",
         "| Book | Author | Status |",
         "|---|---|---|",
@@ -362,9 +362,7 @@ def table(books: list[dict], version: str) -> str:
 
 def main() -> None:
     books = tomllib.loads((ROOT / "shelf.toml").read_text(encoding="utf-8")).get("book", [])
-    svg = draw(books)
-    (ROOT / "shelf.svg").write_text(svg, encoding="utf-8", newline="\n")
-    version = hashlib.sha256(svg.encode("utf-8")).hexdigest()[:8]
+    (ROOT / "shelf.svg").write_text(draw(books), encoding="utf-8", newline="\n")
 
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
@@ -372,7 +370,7 @@ def main() -> None:
         raise SystemExit(f"README.md needs {START} and {END} around the shelf.")
     head, rest = text.split(START, 1)
     _, tail = rest.split(END, 1)
-    readme.write_text(f"{head}{START}\n{table(books, version)}\n{END}{tail}", encoding="utf-8", newline="\n")
+    readme.write_text(f"{head}{START}\n{table(books)}\n{END}{tail}", encoding="utf-8", newline="\n")
     print(f"Drew {sum(b.get('status') == 'finished' for b in books)} book(s) on the shelf; listed {len(books)} in the README.")
 
 
