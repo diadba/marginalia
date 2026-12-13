@@ -2,9 +2,12 @@
 #   python tools/shelf.py
 # It redraws shelf.svg and the Shelf table in README.md.
 # status: "finished" books stand on the shelf; every book is listed in the table.
+# color (optional): pink, cyan, purple, green, orange, blue, red, yellow, or forest.
+#   Leave it out and the book gets a color from its title.
 
 [[book]]
 title = "AI Snake Oil"
 author = "Arvind Narayanan and Sayash Kapoor"
 file = "books/ai-snake-oil.md"
 status = "finished"
+color = "forest"

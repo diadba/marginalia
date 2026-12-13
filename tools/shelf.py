@@ -26,18 +26,22 @@ CATS_W = 132
 FS = 2            # font pixel size
 LINE = 5 * FS + 4 # one line of title text, plus spacing
 
-# Book cloth: (body, light edge, dark edge, title)
-CLOTH = [
-    ("#c42a78", "#ff5fae", "#7a1048", "#ffe6f3"),  # pink
-    ("#138a8e", "#2de2e6", "#0a4a4d", "#e0ffff"),  # cyan
-    ("#6e3bb0", "#b26bff", "#3f1f6b", "#f0e2ff"),  # purple
-    ("#1f8a52", "#3dff9e", "#0f4a2b", "#e8fff2"),  # green
-    ("#c86a1e", "#ff9b3d", "#6e3608", "#fff0dc"),  # orange
-    ("#2c62b0", "#4d9fff", "#16345f", "#e6f1ff"),  # blue
-    ("#b8303f", "#ff4d6d", "#66131f", "#ffe8ec"),  # red
-    ("#c9a614", "#ffe14d", "#6b5605", "#2a1d12"),  # yellow
-    ("#284c39", "#5a8c71", "#12281e", "#dcf7e8"),  # forest
-]
+# Book cloth: (body, light edge, dark edge, title). A book's `color` in shelf.toml picks one;
+# without it, the book gets one from its title.
+CLOTH = {
+    "pink":   ("#c42a78", "#ff5fae", "#7a1048", "#ffe6f3"),
+    "cyan":   ("#138a8e", "#2de2e6", "#0a4a4d", "#e0ffff"),
+    "purple": ("#6e3bb0", "#b26bff", "#3f1f6b", "#f0e2ff"),
+    "green":  ("#1f8a52", "#3dff9e", "#0f4a2b", "#e8fff2"),
+    "orange": ("#c86a1e", "#ff9b3d", "#6e3608", "#fff0dc"),
+    "blue":   ("#2c62b0", "#4d9fff", "#16345f", "#e6f1ff"),
+    "red":    ("#b8303f", "#ff4d6d", "#66131f", "#ffe8ec"),
+    "yellow": ("#c9a614", "#ffe14d", "#6b5605", "#2a1d12"),
+    "forest": ("#284c39", "#5a8c71", "#12281e", "#dcf7e8"),
+}
+
+# The score's letters, top row to bottom: the synthwave sun's yellow to hot pink
+SUNSET = ["#ffec82", "#ffba4a", "#ff9c46", "#ff606e", "#ff3d9a"]
 
 # 3x5 pixel font: five rows of three bits each
 FONT = {
@@ -145,15 +149,16 @@ def rect(x, y, w, h, fill, extra=""):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"{extra}/>'
 
 
-def text_path(lines: list[str], size: int = FS) -> str:
-    """Path data for lines of pixel text, each line starting at x = 0, stacked down."""
+def text_path(lines: list[str], size: int = FS, only_row: int | None = None) -> str:
+    """Path data for lines of pixel text, each line starting at x = 0, stacked down.
+    only_row keeps just one of the font's five pixel rows (for the sunset score)."""
     d = []
     for row, line in enumerate(lines):
         y0 = row * (5 * size + 4)
         for i, ch in enumerate(line.upper()):
             bits = FONT.get(ch, FONT[" "])
             for b, on in enumerate(bits):
-                if on == "1":
+                if on == "1" and (only_row is None or b // 3 == only_row):
                     x = i * 4 * size + (b % 3) * size
                     y = y0 + (b // 3) * size
                     d.append(f"M{x} {y}h{size}v{size}h-{size}z")
@@ -205,7 +210,11 @@ def layout(book: dict) -> tuple[int, int, list[str]]:
 
 def spine(book: dict, x: int, floor: int) -> tuple[str, int]:
     w, h, lines = layout(book)
-    body, light, dark, ink = CLOTH[(seed(book["title"]) // 1000) % len(CLOTH)]
+    names = list(CLOTH)
+    name = book.get("color") or names[(seed(book["title"]) // 1000) % len(names)]
+    if name not in CLOTH:
+        raise SystemExit(f'Unknown color "{name}" for {book["title"]}. Use one of: {", ".join(names)}.')
+    body, light, dark, ink = CLOTH[name]
     y = floor - h
     parts = [
         f'<g><title>{escape(book["title"])}, by {escape(book["author"])}</title>',
@@ -332,8 +341,9 @@ def draw(books: list[dict]) -> str:
     count = len(on_shelf)
     score = f"BOOKS READ {count:02d}"
     p = text_path([score], size=4)
-    out.append(f'<path transform="translate({PAD + 4} 20)" d="{p}" fill="#ff3d9a"/>')   # pink shadow
-    out.append(f'<path transform="translate({PAD} 16)" d="{p}" fill="#2de2e6"/>')
+    out.append(f'<path transform="translate({PAD + 4} 20)" d="{p}" fill="#3d1240"/>')   # dark shadow
+    for r, color in enumerate(SUNSET):                                                 # sunset letters
+        out.append(f'<path transform="translate({PAD} 16)" d="{text_path([score], 4, r)}" fill="{color}"/>')
     out.append(frame(height))
 
     label = f"{count} book{'s' if count != 1 else ''} read"
