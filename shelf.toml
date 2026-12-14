@@ -11,3 +11,9 @@ author = "Arvind Narayanan and Sayash Kapoor"
 file = "books/ai-snake-oil.md"
 status = "finished"
 color = "forest"
+
+[[book]]
+title = "A Brief History of Intelligence"
+author = "Max Bennett"
+file = "books/a-brief-history-of-intelligence.md"
+status = "finished"
